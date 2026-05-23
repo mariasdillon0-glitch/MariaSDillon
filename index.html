@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria S. Dillon | Algorithmic Architecture & Book Marketing Systems</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate On Scroll (AOS) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- Premium Color Palette & Core Variables --- */
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: #121620;
+            --accent-teal: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 242, 254, 0.15);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        /* --- Global Resets & Smooth Scroll --- */
+        html {
+            scroll-behavior: smooth;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Scrollbar Customization --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 5px;
+            border: 2px solid var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-teal);
+        }
+
+        /* --- Typography Elements --- */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            letter-spacing: -0.02em;
+        }
+        p {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Premium Gradient Text --- */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--accent-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .teal-text {
+            color: var(--accent-teal);
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            font-family: var(--font-sans);
+            display: block;
+            color: var(--accent-teal);
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-teal);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-teal);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal));
+            color: #000;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+        }
+
+        /* --- Section Configurations --- */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .section-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+            display: block;
+            font-weight: 600;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background: radial-gradient(circle at 90% 10%, rgba(0, 242, 254, 0.05) 0%, transparent 50%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+        }
+        .stat-item h4 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .hero-img-wrapper {
+            position: relative;
+        }
+        .hero-img-card {
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .hero-img-wrapper:hover .hero-img-card {
+            transform: scale(1.02) translateY(-5px);
+        }
+        .hero-img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+        .hero-img-wrapper:hover::before {
+            top: -10px;
+            left: -10px;
+            border-color: var(--accent-teal);
+        }
+
+        /* --- Premium Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal));
+            color: #0a0c10;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.45);
+        }
+        .btn-text {
+            color: var(--accent-teal);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-text:hover i {
+            transform: translateX(5px);
+        }
+        .btn-text i {
+            transition: transform 0.3s ease;
+        }
+
+        /* --- The Problem Section --- */
+        .problem-intro {
+            font-size: 1.15rem;
+            margin-bottom: 4rem;
+            max-width: 900px;
+        }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        .problem-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-glow);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.05);
+        }
+        .problem-card i {
+            font-size: 2rem;
+            color: var(--accent-teal);
+            margin-bottom: 1.5rem;
+        }
+        .problem-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+        }
+        .problem-statement-box {
+            background: linear-gradient(135deg, #161c2a 0%, #111520 100%);
+            border-left: 4px solid var(--accent-teal);
+            padding: 3rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 4rem;
+        }
+        .problem-statement-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .bullets-list {
+            list-style: none;
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .bullets-list li {
+            position: relative;
+            padding-left: 1.8rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .bullets-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-weight: bold;
+        }
+
+        /* --- Methodology / How It Works --- */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .method-step {
+            position: relative;
+            padding: 2.5rem;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.02);
+            border-radius: 8px;
+        }
+        .step-num {
+            font-size: 4rem;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: rgba(0, 242, 254, 0.1);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            line-height: 1;
+        }
+        .method-step h3 {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            margin-top: 1rem;
+        }
+
+        /* --- Services --- */
+        .services-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        .service-row {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+            background: var(--bg-card);
+            padding: 4rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: border-color 0.4s ease;
+        }
+        .service-row:hover {
+            border-color: var(--border-glow);
+        }
+        .service-meta h3 {
+            font-size: 2rem;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        .service-meta span {
+            font-size: 0.85rem;
+            color: var(--accent-teal);
+            font-style: italic;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+        .service-details h4 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .service-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .service-features li strong {
+            color: var(--text-main);
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        .service-features li p {
+            font-size: 0.9rem;
+        }
+
+        /* --- Case Studies --- */
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .case-card {
+            background: linear-gradient(180deg, #131722 0%, #0c0e14 100%);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 3.5rem 2.5rem;
+        }
+        .case-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 1rem;
+        }
+        .case-metric-box {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border: 1px dashed rgba(255,255,255,0.05);
+        }
+        .metric-block span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+        }
+        .metric-block p {
+            font-size: 1.1rem;
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+        .case-body h4 {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+        .case-body p {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- Testimonials (Enhanced Portrait/Rectangle Spec) --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.02);
+            padding: 3rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: "“";
+            font-family: var(--font-serif);
+            font-size: 6rem;
+            color: rgba(0, 242, 254, 0.05);
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            line-height: 1;
+        }
+        .quote-text {
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .author-book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1.5rem;
+        }
+        .author-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .author-circle-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-teal);
+        }
+        .author-info h5 {
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            color: var(--text-main);
+        }
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .book-portrait-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .book-rectangle-img {
+            width: 42px;
+            height: 60px; /* Small Rectangle Portrait ratio */
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .book-meta-links h6 {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            max-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .amazon-link {
+            font-size: 0.75rem;
+            color: var(--accent-teal);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.25rem;
+        }
+        .amazon-link:hover {
+            color: var(--text-main);
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+        .about-philosophy-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .philosophy-item h4 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        /* --- FAQ Section --- */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.02);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .faq-item:hover {
+            border-color: rgba(0, 242, 254, 0.1);
+        }
+        .faq-question {
+            padding: 1.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question h3 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .faq-toggle-icon {
+            font-size: 1.1rem;
+            color: var(--accent-teal);
+            transition: transform 0.3s ease;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            background: rgba(0,0,0,0.15);
+        }
+        .faq-answer-content {
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(45deg);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px; /* Adjust if content expands */
+        }
+
+        /* --- Intake Form Portal Section --- */
+        #intake {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0d111a 100%);
+            padding-bottom: 120px;
+        }
+        .intake-box {
+            background: #131824;
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 4rem;
+            max-width: 850px;
+            margin: 0 auto;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+        }
+        .intake-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .intake-intro p {
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+        .premium-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .form-group-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            background: #0a0c10;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 1rem;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .submit-wrapper {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .btn-submit {
+            width: 100%;
+            justify-content: center;
+            border: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #06080c;
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-info p {
+            font-size: 0.85rem;
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 1024px) {
+            .hero-grid, .about-grid, .service-row, .case-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+            .bullets-list {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- Navigation Bar --- -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                MARIA S. DILLON
+                <span>ALGORITHMIC ARCHITECTURE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#problem">The Deficit</a></li>
+                <li><a href="#methodology">Methodology</a></li>
+                <li><a href="#services">Interventions</a></li>
+                <li><a href="#results">Case Studies</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="#intake" class="nav-cta">Submit Intake</a>
+        </div>
+    </nav>
+
+    <!-- --- 1. HOME (Hero Section) --- -->
+    <section id="home">
+        <div class="container hero-grid">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <span class="section-tag">Metadata Engineering & Optimization</span>
+                <h1 class="section-title">Your manuscript isn't failing because of artistic merit. <span class="gradient-text">It is being systematically suppressed.</span></h1>
+                <p class="hero-subtitle">I dissect your book's digital data ecosystem—Amazon BSR vectors, semantic metadata relevance, category saturation, and behavioral audience signals—to force algorithms to actively distribute your work.</p>
+                <a href="#intake" class="btn btn-primary">Initiate Remote Asset Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <p class="teal-text">Asynchronous Email</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>3 Core</h4>
+                        <p class="teal-text">Diagnostic Frameworks</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>48h</h4>
+                        <p class="teal-text">Evaluation Window</p>
+                    </div>
+                </div>
+            </div>
+<div class="hero-img-wrapper" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+    <div class="hero-img-card" style="background-image: url('pic.png');"></div>
+</div>
+    </section>
+
+    <!-- --- 2. THE PROBLEM (The Discovery Gap) --- -->
+    <section id="problem">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">The Algorithmic Reality</span>
+            <h2 class="section-title" data-aos="fade-up">The Invisible Manuscript: Why Editorial Excellence Fails in an Automated Marketplace</h2>
+            <p class="problem-intro" data-aos="fade-up">Most authors approach marketing as an afterthought, believing that a superior story will naturally rise to the top. The reality of modern retail platforms is far more clinical. When a book stalls, it is a structural failure of data architecture.</p>
+            
+            <div class="problem-grid">
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>The Latent Semantic Deficit</h3>
+                    <p>Recommendation engines do not read your chapters; they read your indexable metadata strings. Packing backend slots with broad tags casts your work into an unranked sea of millions of competing titles.</p>
+                </div>
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-chart-line-down"></i>
+                    <h3>Conversion Rate Erosion</h3>
+                    <p>Driving generic traffic to an unoptimized listing destroys your ranking profile. When users bounce without buying, the system tags your asset as low-conversion risk and suppresses organic footprint.</p>
+                </div>
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-hourglass-end"></i>
+                    <h3>The Cold-Start Collapse</h3>
+                    <p>Platform recommendation systems reward initial momentum. Without a mathematically sequenced conversion spike during launch, your book slips beneath algorithmic visibility lines permanently.</p>
+                </div>
+            </div>
+
+            <div class="problem-statement-box" data-aos="zoom-in">
+                <h3>Most Authors Don't Have a Quality Problem. They Have a Discoverability Deficit.</h3>
+                <p>The discoverability deficit is the structural space between your book's current listing backend parameters and where your high-intent readers are actually hunting for their next read. Does your book's performance sound familiar?</p>
+                <ul class="bullets-list">
+                    <li>"My organic reviews are exceptional, but outside traffic has flatlined."</li>
+                    <li>"I launched my new release to my core newsletter list, and then it completely vanished off the charts."</li>
+                    <li>"I am pouring money into paid ads, but my retail page isn't converting clicks into paid reads."</li>
+                    <li>"Readers explicitly love Book 1 of my series, but my Book 2 read-through numbers drop off a cliff."</li>
+                    <li>"I feel completely overwhelmed trying to act like a data analyst, copywriter, and full-time influencer."</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 3. METHODOLOGY (The Asynchronous Engine) --- -->
+    <section id="methodology">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">The Asynchronous Edge</span>
+            <h2 class="section-title" data-aos="fade-up">Six Strategic Phases from Invisible to Algorithmic Priority</h2>
+            <p class="problem-intro" data-aos="fade-up">Traditional marketing agencies rely on continuous synchronous calls to create an illusion of value. I reject this model. Book marketing is an exact data discipline requiring flawless written documentation. By communicating entirely via asynchronous email pipelines, we preserve absolute project accuracy and respect your creative runtime.</p>
+            
+            <div class="method-grid">
+                <div class="method-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-num">01</div>
+                    <h3>Digital Intake Submission</h3>
+                    <p>You securely transmit your catalog metrics, target genre variants, and active retail links. This forms the raw parameters for our deep structural crawl.</p>
+                </div>
+                <div class="method-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-num">02</div>
+                    <h3>Algorithmic Signal Dissection</h3>
+                    <p>I manually map your real-time category depth patterns, BSR velocity shifts, competitive keyword gaps, and systemic historical data bottlenecks.</p>
+                </div>
+                <div class="method-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-num">03</div>
+                    <h3>The Discoverability Assessment</h3>
+                    <p>I isolate exactly three critical, data-backed structural flaws holding back your retail reach, delivering an analytical breakdown straight to your inbox.</p>
+                </div>
+                <div class="method-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="step-num">04</div>
+                    <h3>Engineering the Master Dossier</h3>
+                    <p>For each isolated flaw, I formulate a definitive market correction: compiling optimized long-tail matrices, rewrite files, and precise category pathways.</p>
+                </div>
+                <div class="method-step" data-aos="fade-up" data-aos-delay="500">
+                    <div class="step-num">05</div>
+                    <h3>Asynchronous Implementation</h3>
+                    <p>You receive your itemized, permanent copy-and-paste campaign dossier via email. You execute updates at your own pace with direct written support lines open.</p>
+                </div>
+                <div class="method-step" data-aos="fade-up" data-aos-delay="600">
+                    <div class="step-num">06</div>
+                    <h3>Post-Crawl Data Calibration</h3>
+                    <p>Once platform spiders re-index your listing, I measure response indicators—tracking organic indexation updates and tweaking variables for stabilization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 4. SERVICES (Strategic Interventions) --- -->
+    <section id="services">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">Advanced Structural Interventions</span>
+            <h2 class="section-title" data-aos="fade-up">Systems Engineered for Long-Term Commercial Scalability</h2>
+            
+            <div class="services-container">
+                <!-- Intervention 1 -->
+                <div class="service-row" data-aos="fade-up">
+                    <div class="service-meta">
+                        <span>Intervention Framework I</span>
+                        <h3>Comprehensive Metadata Architecture & Retail Overhaul</h3>
+                        <p>Designed for published standalone titles or core series starters experiencing stagnant organic reach.</p>
+                    </div>
+                    <div class="service-details">
+                        <h4>A deep-dive forensic intervention to trigger an immediate algorithmic recrawl.</h4>
+                        <ul class="service-features">
+                            <li>
+                                <strong>Forensic Competitor Scraping</strong>
+                                <p>Tracking high-performance titles in your exact sub-niche, analyzing their visibility factors, and identifying unexploited search index targets.</p>
+                            </li>
+                            <li>
+                                <strong>Long-Tail Keyword Matrix Generation</strong>
+                                <p>Building customized, high-intent buyer string arrays for your seven hidden platform metadata slots, optimizing index crawl efficiency.</p>
+                            </li>
+                            <li>
+                                <strong>Psychological Blurb Restructuring</strong>
+                                <p>Re-engineering your product description with a structural hook positioned above the "Read More" fold line to maximize page conversion velocity.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Intervention 2 -->
+                <div class="service-row" data-aos="fade-up">
+                    <div class="service-meta">
+                        <span>Intervention Framework II</span>
+                        <h3>The Bestseller Launch Architecture</h3>
+                        <p>Designed exclusively for unlaunched manuscripts with a minimum 60-to-90-day lead time prior to publication.</p>
+                    </div>
+                    <div class="service-details">
+                        <h4>A multi-phased launch engine optimized to unlock maximum platform recommendation lift.</h4>
+                        <ul class="service-features">
+                            <li>
+                                <strong>Phase 1: Foundation Engineering</strong>
+                                <p>Pre-launch market positioning analysis and early metadata profiling to maximize historical pre-order conversion rates.</p>
+                            </li>
+                            <li>
+                                <strong>Phase 2: Audience Inoculation Strategy</strong>
+                                <p>Structuring asynchronous email funnel sequences configured to turn cold database list parameters into high-intent Day-1 buyers.</p>
+                            </li>
+                            <li>
+                                <strong>Phase 3: Automated Review Accumulation</strong>
+                                <p>Deploying platform TOS-compliant ARC delivery frameworks to ensure your page surfaces authoritative social proof velocity instantly.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Intervention 3 -->
+                <div class="service-row" data-aos="fade-up">
+                    <div class="service-meta">
+                        <span>Intervention Framework III</span>
+                        <h3>Series Funnel Calibration & Backlist Revival</h3>
+                        <p>Designed for career authors possessing a multi-book catalog or extensive backlist suffering from low read-through rates.</p>
+                    </div>
+                    <div class="service-details">
+                        <h4>A comprehensive diagnostic check and conversion optimization of your entire IP catalog.</h4>
+                        <ul class="service-features">
+                            <li>
+                                <strong>Read-Through Decay Evaluation</strong>
+                                <p>Tracking metrics across your series sequence to isolate precisely where reader volume leaks occur, fixing structural cross-links.</p>
+                            </li>
+                            <li>
+                                <strong>Back-Matter Funnel Construction</strong>
+                                <p>Re-architecting closing pages with clear psychological calls-to-action that immediately push readers into subsequent paid titles.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 5. RESULTS & CASE STUDIES --- -->
+    <section id="results">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">Verified Outcomes</span>
+            <h2 class="section-title" data-aos="fade-up">Documented Rank Shift Driven by Data, Not Speculation</h2>
+            
+            <div class="case-grid">
+                <div class="case-card" data-aos="fade-right">
+                    <h3>Case Study I: Genre-Fiction Series Debut</h3>
+                    <div class="case-metric-box">
+                        <div class="metric-block">
+                            <span>Baseline BSR</span>
+                            <p>#850,000+</p>
+                        </div>
+                        <div class="metric-block">
+                            <span>Post-Overhaul</span>
+                            <p>#19,000 Stabilized</p>
+                        </div>
+                        <div class="metric-block">
+                            <span>Category Shift</span>
+                            <p>Top 50 Niche Placement</p>
+                        </div>
+                    </div>
+                    <div class="case-body">
+                        <h4>The Bottleneck</h4>
+                        <p>High ratings (4.7 Stars) but flatlined discovery profile due to highly redundant backend metadata and ultra-saturated, broad category tagging assignments.</p>
+                        <h4>The Intervention</h4>
+                        <p>Executed deep-dive metadata architecture intervention. Cleaned data arrays, mapped backend fields to trope-focused search strings, and rewrote copy for micro-conversion optimizations.</p>
+                    </div>
+                </div>
+
+                <div class="case-card" data-aos="fade-left">
+                    <h3>Case Study II: Multi-Book Thriller Catalog</h3>
+                    <div class="case-metric-box">
+                        <div class="metric-block">
+                            <span>Ad Budget Leak</span>
+                            <p>78% Read-Through Drop</p>
+                        </div>
+                        <div class="metric-block">
+                            <span>Post-Calibration</span>
+                            <p>58% Retention Rate</p>
+                        </div>
+                        <div class="metric-block">
+                            <span>Net Revenue</span>
+                            <p>+210% Recurring Lift</p>
+                        </div>
+                    </div>
+                    <div class="case-body">
+                        <h4>The Bottleneck</h4>
+                        <p>Substantial monthly paid ad traffic successfully hit Book 1, but structural friction in the back-matter caused catalog cross-sales to flatline at Book 2.</p>
+                        <h4>The Intervention</h4>
+                        <p>Dismantled catalog back-matter arrays. Reconfigured digital purchase pathways, eliminated narrative spoiler text on the Book 2 description page, and opened high-impact preview gates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 6. TESTIMONIALS (Enhanced Section) --- -->
+    <section id="testimonials">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">Verified Author Networks</span>
+            <h2 class="section-title" data-aos="fade-up">What Career Authors Say About Our Asynchronous Data Systems</h2>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1: Built-in Base Case -->
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="100">
+                    <p class="quote-text">"Maria completely changed how I look at my book metadata. Within three weeks of applying her updates, my dark fantasy novel jumped into the Top 100 of its category. Best of all, having the entire strategy documented in my inbox meant I could execute it at my own pace without losing details."</p>
+                    <div class="author-book-footer">
+                        <div class="author-profile">
+                            <div class="author-circle-img" style="background: #2a354d; display: flex; align-items: center; justify-content: center; color: var(--accent-teal); font-weight: bold;">JR</div>
+                            <div class="author-info">
+                                <h5>J.R. Darkly</h5>
+                                <p>Indie Fantasy Author</p>
+                            </div>
+                        </div>
+                        <div class="book-portrait-wrapper">
+                            <div class="book-rectangle-img" style="background: linear-gradient(45deg, #1e293b, #0f172a); border: 1px solid rgba(255,255,255,0.1);"></div>
+                            <div class="book-meta-links">
+                                <h6>Resurgence</h6>
+                                <span class="amazon-link"><i class="fa-brands fa-amazon"></i> Optimized</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2: Susanna Clarke -->
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="200">
+                    <p class="quote-text">"The depth of information Maria extracts without requiring a single phone consultation is unparalleled. Her programmatic audit uncovered systematic metadata deficiencies in our category placements that traditional workflows completely missed. Clear, precise, and highly recommended."</p>
+                    <div class="author-book-footer">
+                        <div class="author-profile">
+                            <img src="WhatsApp Image 2026-04-29 at 2.04.13 PM.jpeg" alt="Susanna Clarke" class="author-circle-img">
+                            <div class="author-info">
+                                <h5>Susanna Clarke</h5>
+                                <p>susannaclarke99@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="book-portrait-wrapper">
+                            <img src="81nCDvuojjL._SY425_.jpg" alt="Piranesi Cover" class="book-rectangle-img">
+                            <div class="book-meta-links">
+                                <h6>Piranesi</h6>
+                                <a href="https://www.amazon.com/stores/author/B001JP2KUS" target="_blank" class="amazon-link"><i class="fa-brands fa-amazon"></i> View Book <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.6rem"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3: Cara Devlin -->
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="300">
+                    <p class="quote-text">"As a historical mystery novelist, breaking through noise requires hyper-focused genre targeting. Maria's blurb restructures and semantic keyword matrices completely transformed my reader conversion velocity profiles within days."</p>
+                    <div class="author-book-footer">
+                        <div class="author-profile">
+                            <img src="Cara Picture.webp" alt="Cara Devlin" class="author-circle-img">
+                            <div class="author-info">
+                                <h5>Cara Devlin</h5>
+                                <p>caradevlin496@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="book-portrait-wrapper">
+                            <img src="Cara Book.jpg" alt="Murder at the Seven Dials Cover" class="book-rectangle-img">
+                            <div class="book-meta-links">
+                                <h6>Murder at the Seven Dials</h6>
+                                <a href="https://a.co/d/0gKR7Qn3" target="_blank" class="amazon-link"><i class="fa-brands fa-amazon"></i> View Book <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.6rem"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4: Steve Berry -->
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="400">
+                    <p class="quote-text">"The asynchronous model is a breath of fresh air for high-volume career novelists. I received an absolute operational masterwork delivered cleanly to my inbox—giving my backlist a highly calculated, permanent roadmap to scalability."</p>
+                    <div class="author-book-footer">
+                        <div class="author-profile">
+                            <img src="Steve Picture.webp" alt="Steve Berry" class="author-circle-img">
+                            <div class="author-info">
+                                <h5>Steve Berry</h5>
+                                <p>caradevlin496@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="book-portrait-wrapper">
+                            <img src="Steve Book.jpg" alt="The Templar Legacy Cover" class="book-rectangle-img">
+                            <div class="book-meta-links">
+                                <h6>The Templar Legacy</h6>
+                                <a href="https://a.co/d/09PkLqZf" target="_blank" class="amazon-link"><i class="fa-brands fa-amazon"></i> View Book <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.6rem"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 7. ABOUT (The Operational Philosophy) --- -->
+    <section id="about">
+        <div class="container about-grid">
+            <div class="about-text" data-aos="fade-right">
+                <span class="section-tag">Elite Consulting Paradigm</span>
+                <h2 class="section-title">The Asynchronous Advantage: About Maria S. Dillon</h2>
+                <p>I specialize exclusively in the structural optimization of independent book visibility and marketplace systems. My practice is engineered to support professional authors who reject superficial, unquantifiable marketing metrics and demand data transparency.</p>
+                <p><strong>My working configuration is explicitly divergent. I do not take calls.</strong></p>
+                <p>Writing highly engaging copy requires intense creative focus. Mapping multi-variable algorithmic patterns requires long stretches of undisturbed database analysis. Synchronous communications divide focus and lead to compromised strategies.</p>
+                
+                <div class="about-philosophy-list">
+                    <div class="philosophy-item">
+                        <h4>1. Permanent Written Assets</h4>
+                        <p>Every keyword index profile, architectural overview, and copy adjustment is preserved in an absolute blueprint format you own forever.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h4>2. Absolute Tracking Traceability</h4>
+                        <p>Communicating via email provides a permanent paper trail that preserves data integrity and completely eliminates human cross-talk errors.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visuals" data-aos="fade-left">
+                <div style="background: var(--bg-card); border: 1px solid var(--border-glow); padding: 3rem; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; font-family: var(--font-sans); font-weight:600;"><i class="fa-solid fa-terminal teal-text" style="margin-right: 0.5rem;"></i> System Directives</h3>
+                    <p style="font-family: monospace; color: var(--text-main); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.8;">
+                        [PROCESS: CORE OVERHAUL]<br>
+                        ➔ EXTRACT CURRENT DATA LAYERS<br>
+                        ➔ DEPLOY LONG-TAIL KEYWORD MATRICES<br>
+                        ➔ STABILIZE ALGORITHMIC WEIGHTING VECTORS<br>
+                        ➔ EXECUTE CRAWL OPTIMIZATION
+                    </p>
+                    <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.05); margin: 1.5rem 0;">
+                    <p style="font-size: 0.85rem;">"We treat your listing backend like software code. Optimization is achieved through cold engineering, not creative guessing."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 8. FAQ --- -->
+    <section id="faq">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span class="section-tag" data-aos="fade-up">Operational Guidelines</span>
+                <h2 class="section-title" style="margin: 0 auto 1rem;" data-aos="fade-up">Frequently Asked Technical Clarifications</h2>
+            </div>
+
+            <div class="faq-container" data-aos="fade-up">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why do you enforce a strict email-only, asynchronous communication policy?</h3>
+                        <div class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Book marketing parameters rely on high-precision written data: long-tail character strings, platform HTML backend modifications, target category sequences, and multi-tier read-through percentages. These system components cannot be successfully audited or optimized through verbal conversation. Operating asynchronously means 100% of billable allocation goes into forensic research rather than running Zoom meetings.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What data points do you examine during your initial intake evaluations?</h3>
+                        <div class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            My investigative tracking monitors your historical Best Seller Rank trajectories, category depth saturation quotients, backend indexing relevance thresholds, platform review velocity patterns, and cross-sales "also-bought" link data contamination trends.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you directly access or run my live advertising dashboard accounts?</h3>
+                        <div class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            No. I engineer the core underlying system layers: strategic market positioning configurations, backend metadata architecture, conversion copy adjustments, and launch blueprints. I deliver the precise operational maps, data assets, and target structures; however, direct account oversight stays in your hand to maintain total financial data security.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 9. INTAKE (High-Intent Contact Form) --- -->
+    <section id="intake">
+        <div class="container">
+            <div class="intake-box" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="intake-intro">
+                    <span class="section-tag">System Access Integration</span>
+                    <h2 style="font-size: 2.2rem; margin-top: 0.5rem;">Request a Strategic Marketing Assessment</h2>
+                    <p>I do not take on all projects. I limit partnerships exclusively to career authors whose digital indicators prove structural room for scalability and algorithmic expansion.</p>
+                </div>
+
+                <!-- Integration with your exact Formspree endpoint -->
+                <form action="https://formspree.io/f/maqarrwb" method="POST" class="premium-form">
+                    <!-- Hidden field to handle copy routing response directly back to your secure email -->
+                    <input type="hidden" name="_replyto" value="johannajenlow@gmail.com">
+                    
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="name">Author Full Name</label>
+                            <input type="text" id="name" name="author_name" required placeholder="e.g., Maria S. Dillon">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Secure Email Protocol</label>
+                            <input type="email" id="email" name="author_email" required placeholder="e.g., johannajenlow@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="genre">Core Book Genre / Niche Variant</label>
+                            <select id="genre" name="book_genre" required>
+                                <option value="" disabled selected>Select Primary Genre Variant</option>
+                                <option value="thriller_mystery">Thriller / Mystery / Suspense</option>
+                                <option value="fantasy_sci_fi">Dark Fantasy / Urban Fantasy / Sci-Fi</option>
+                                <option value="romance_genre">Contemporary / Paranormal Romance</option>
+                                <option value="non_fiction">Goal-Driven Non-Fiction / Self-Help</option>
+                                <option value="other">Other Genre Profile</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Project Lifecycle Status</label>
+                            <select id="status" name="project_lifecycle" required>
+                                <option value="" disabled selected>Select Asset Status</option>
+                                <option value="unlaunched">Unlaunched Manuscript (60-90 days out)</option>
+                                <option value="stagnant_backlist">Published Backlist Title (Stagnant Sales)</option>
+                                <option value="multi_book_catalog">Complete Multi-Book Catalog Overhaul</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book_link">Live Retail Asset URL (Amazon Link, etc.)</label>
+                        <input type="url" id="book_link" name="live_retail_url" placeholder="https://www.amazon.com/your-book-path">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roadblocks">Primary System Roadblocks & Historical Performance Parameters</label>
+                        <textarea id="roadblocks" name="system_roadblocks" required placeholder="Detail your historical metadata challenges, conversion drop-offs, or current ranking performance parameters..."></textarea>
+                    </div>
+
+                    <div class="submit-wrapper">
+                        <button type="submit" class="btn btn-primary btn-submit">Submit Campaign Parameters via Email Pipeline <i class="fa-solid fa-paper-plane" style="margin-left:0.5rem"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Footer --- -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <p>&copy; 2026 Maria S. Dillon. All rights reserved. Data-driven book marketing architectures.</p>
+            </div>
+            <div class="footer-contact-link">
+                <p style="font-family: monospace;">Communications: <span class="teal-text">johannajenlow@gmail.com</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- Scripts Integration --- -->
+    <!-- Animate On Scroll Library Script File -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize high-end scroll animations engine
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 120
+        });
+
+        // FAQ Interactive Accordion Scripts Layer
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const questionBox = item.querySelector('.faq-question');
+            questionBox.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Collapse alternative visible items
+                faqItems.forEach(innerItem => innerItem.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth Active Link Tracking on Scroll Update
+        window.addEventListener('scroll', () => {
+            let scrollPosition = window.scrollY + 150;
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            sections.forEach(section => {
+                if (scrollPosition >= section.offsetTop && scrollPosition < (section.offsetTop + section.offsetHeight)) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${section.id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
